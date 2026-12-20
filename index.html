@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyuha · Algo trading for index options</title>
+<meta name="description" content="Vyuha runs on your own Windows PC and your own Upstox account: backtest, paper-trade and run 14 index-option strategies on NIFTY, BANK NIFTY, FIN NIFTY and SENSEX. Licences from 1 week.">
+<meta property="og:title" content="Vyuha · Algo trading for index options">
+<meta property="og:description" content="Backtest, paper-trade and run 14 index-option strategies on your own Upstox account. Runs on your PC. Licences from 1 week.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b2f33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2f33'/%3E%3Cpath d='M14 18l18 30 18-30' fill='none' stroke='%232fc4b2' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10252a; --soft:#47606a; --bg:#f5f8f8; --card:#ffffff; --line:#d6e0e2;
+  --deep:#0b2f33; --deep2:#0f4a4d; --teal:#0f6b68; --mint:#2fc4b2; --amber:#b86e00; --amberbg:#fff4de; --bad:#a3261c;
+  --code:#0f1f23; --codeink:#d8f3ee; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#e6f0f0; --soft:#a5bcc1; --bg:#0c1a1d; --card:#12262a; --line:#24424a; --teal:#46cdb9; --amber:#f0b24a; --amberbg:#2c2410; --bad:#ff8d82; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:400 1rem/1.65 "IBM Plex Sans",system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+img,svg{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(11,47,51,.96);backdrop-filter:blur(6px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;color:#fff;text-decoration:none}
+.logo svg{width:26px;height:26px}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{color:#cfe6e4;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.92rem}
+.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.top nav a.buy{background:var(--mint);color:#06302b;font-weight:600}
+@media(max-width:760px){.top nav a:not(.buy){display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#14666a 0%,transparent 60%),var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding-top:72px;padding-bottom:76px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:52px}.formation{display:none}}
+.kicker{font:500 .82rem/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin:0 0 14px}
+h1{font-size:clamp(2.3rem,5.2vw,3.7rem);line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}
+.tag{font-size:clamp(1.15rem,2.2vw,1.5rem);color:#bfe9e3;margin:0 0 18px;font-weight:500}
+.hero p.lead{color:#d3e6e6;max-width:56ch;margin:0 0 26px;font-size:1.06rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;font-size:1rem;line-height:1;font-family:inherit;padding:13px 20px;border-radius:10px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:#06302b}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.line{background:transparent;color:var(--teal)}
+.btn.sm{padding:9px 14px;font-size:.92rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.trust{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;color:#cfe6e4;font-size:.93rem}
+.trust li{display:flex;gap:9px}
+.trust li:before{content:"";flex:none;width:7px;height:7px;margin-top:.62em;background:var(--mint);border-radius:50%}
+@media(max-width:560px){.trust{grid-template-columns:1fr}}
+.formation{justify-self:center;opacity:.95}
+
+/* sections */
+section{padding:72px 0}
+section.alt{background:var(--card);border-block:1px solid var(--line)}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 34px;max-width:64ch}
+h3{margin:0 0 6px;font-size:1.08rem}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{margin:0;color:var(--soft);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.88rem}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;display:flex;flex-direction:column;gap:6px;position:relative;text-align:left}
+.plan.pop{border:2px solid var(--teal);box-shadow:0 10px 30px -14px rgba(15,107,104,.5)}
+.plan .badge{position:absolute;top:-12px;left:16px;background:var(--teal);color:#fff;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+@media(prefers-color-scheme:dark){.plan .badge{color:#04211e}}
+.plan .dur{font-weight:600}
+.plan .price{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.plan .per{color:var(--soft);font-size:.85rem;min-height:1.3em}
+.plan .btn{margin-top:auto;justify-content:center}
+.fine{font-size:.86rem;color:var(--soft)}
+.note{background:var(--amberbg);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;font-size:.93rem}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ol.steps>li{min-width:0;counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 18px 64px}
+ol.steps>li:before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--mint);font-weight:700;display:grid;place-items:center}
+ol.steps h3{margin-bottom:4px}
+ol.steps p{margin:6px 0;color:var(--soft)}
+ol.steps ul{margin:6px 0 0;padding-left:20px;color:var(--soft)}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.9em}
+p code,li code{background:rgba(15,107,104,.12);padding:1px 6px;border-radius:5px}
+.codebox{max-width:100%;position:relative;background:var(--code);color:var(--codeink);border-radius:10px;padding:12px 90px 12px 14px;margin:10px 0;overflow-x:auto;font:400 .9rem/1.5 "IBM Plex Mono",monospace;white-space:pre}
+.copy{position:absolute;right:8px;top:8px;background:#1d3a3f;color:#cfe6e4;border:1px solid #2e5258;border-radius:8px;padding:5px 10px;font-weight:500;font-size:.78rem;font-family:inherit;cursor:pointer}
+.copy:hover{background:#26494f}
+
+/* order form */
+.order{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+@media(max-width:860px){.order{grid-template-columns:minmax(0,1fr)}}
+form label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
+form input,form select,form textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:var(--bg);color:var(--ink)}
+form .hint{font-size:.83rem;color:var(--soft);margin:4px 0 0}
+form .err{color:var(--bad);font-size:.85rem;min-height:1.1em;margin:4px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.92rem}
+.check input{width:auto;padding:0;margin-top:.35em}
+.sum{display:grid;gap:8px}
+.sum .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:7px 0}
+.sum .row b{font-variant-numeric:tabular-nums}
+.sum .total{font-size:1.2rem;border-bottom:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#after{display:none;margin-top:18px}
+#after.show{display:block}
+
+/* details/faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin:0 0 10px}
+details summary{cursor:pointer;padding:15px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";font-weight:400;font-size:1.3rem;line-height:1;color:var(--teal)}
+details[open] summary:after{content:"\2212"}
+details .body{padding:0 18px 16px;color:var(--soft)}
+details .body p{margin:0 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+table.req{width:100%;border-collapse:collapse;font-size:.95rem}
+table.req td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.req td:first-child{font-weight:600;width:34%}
+
+footer{background:var(--deep);color:#bcd5d4;padding:48px 0 34px;font-size:.93rem}
+footer a{color:#8fe6d8}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:#fff;margin:0 0 8px}
+footer .risk{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:.84rem;color:#9fbcbb}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:#0b2f33;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;font-size:.92rem}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+noscript .note{margin:16px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =====================================================================================
+     SELLER SETTINGS: edit this block, nothing else needs touching to go live.
+     ===================================================================================== -->
+<script>
+const CONFIG = {
+  product: "Vyuha",
+  tagline: "Algo trading for index options",
+  seller: "Vaisakh G",
+  whatsapp: "919656840794",              // country code + number, digits only
+  whatsappShown: "+91 96568 40794",
+  email: "vaisakh.fin@gmail.com",
+
+  // Downloads. Put the zip in a GitHub Release (Releases > Draft a new release > attach Vyuha.zip) and paste its link here.
+  // Leave "" to hide the public link: visitors then get a button that asks you for the link on WhatsApp.
+  downloadUrl: "",
+  version: "1.0",
+
+  // Prices in rupees. Edit freely. "days" must match what you pick in the Key Generator.
+  plans: [
+    { id: "w1",  name: "1 week",   days: 7,   price: 249,  note: "Try it on your own account" },
+    { id: "m1",  name: "1 month",  days: 30,  price: 899,  note: "" },
+    { id: "m3",  name: "3 months", days: 90,  price: 2399, note: "Save about 11%", popular: true },
+    { id: "m6",  name: "6 months", days: 180, price: 4299, note: "Save about 20%" },
+    { id: "y1",  name: "1 year",   days: 365, price: 7499, note: "Save about 30%" }
+  ],
+  priceNote: "Prices in Indian rupees. GST is added where applicable.",
+
+  // Payment. Leave everything blank to take payment details over WhatsApp after the order (the safest default).
+  upiId: "",                              // e.g. "yourname@bank": shows a Pay by UPI box after the order
+  payLinks: { /* w1: "https://rzp.io/l/...", m1: "https://rzp.io/l/...", m3: "", m6: "", y1: "" */ },
+
+  // Optional: a Formspree (or similar) endpoint, e.g. "https://formspree.io/f/abcdwxyz". Every order is then also emailed
+  // to you automatically, so you keep a record even if the customer never sends the WhatsApp message.
+  orderEndpoint: "",
+
+  keyDelivery: "after your payment is confirmed",   // shown in the buying steps
+  year: new Date().getFullYear()
+};
+</script>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Vyuha home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="#2fc4b2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Vyuha</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#download">Download</a><a href="#setup">Setup guide</a><a href="#faq">FAQ</a>
+      <a class="buy" href="#buy">Buy a licence</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Index options · Upstox</p>
+      <h1>Vyuha</h1>
+      <p class="tag">Algo trading for index options</p>
+      <p class="lead">Backtest, paper-trade and run 14 strategies on NIFTY, BANK NIFTY, FIN NIFTY and SENSEX options. It runs on your own Windows PC and trades through your own Upstox account, so your keys stay with you.</p>
+      <div class="cta">
+        <a class="btn mint" href="#buy">Buy a licence</a>
+        <a class="btn ghost" href="#setup">Read the setup guide</a>
+      </div>
+      <ul class="trust">
+        <li>Runs on your PC. Opens only at 127.0.0.1</li>
+        <li>Paper mode first. Live needs you to type TRADE LIVE</li>
+        <li>Telegram can report status but cannot place or stop trades</li>
+        <li>Same engine for backtest, paper and live</li>
+      </ul>
+    </div>
+    <svg class="formation" width="330" height="300" viewBox="0 0 330 300" aria-hidden="true" id="formation"></svg>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything for one intraday options workflow</h2>
+    <p class="sub">Design a strategy, test it on stored history, watch it in paper mode, then decide whether to go live. Each step uses the same rules.</p>
+    <div class="grid g3">
+      <div class="card"><h3>14 strategies</h3><p>Trend, breakout, reversal and option-selling: set the parameters, reset to defaults any time. Full rules are in the built-in Help page.</p></div>
+      <div class="card"><h3>Backtester and trade viewer</h3><p>Every trade listed with a chart, entry and exit markers, and the signals the engine skipped, so you can see why a trade did or did not happen.</p></div>
+      <div class="card"><h3>Paper and live engine</h3><p>Real market data with simulated fills, or real orders. A connection check covers keys, login, data, exchange status, static IP, funds and contracts.</p></div>
+      <div class="card"><h3>Risk controls</h3><p>Target, stop-loss and trailing stop-loss in points or percent, a daily loss limit, a square-off time, and an option to carry as NRML.</p></div>
+      <div class="card"><h3>Four indices</h3><p>NIFTY, BANK NIFTY, FIN NIFTY and SENSEX, with their lot sizes, expiries and costs handled for each.</p></div>
+      <div class="card"><h3>Telegram alerts</h3><p>Trade alerts and an on-demand status report while you are away. It is one-way: nothing you send can place or stop a trade.</p></div>
+    </div>
+    <div class="chips" aria-label="Strategies included">
+      <span class="chip">EMA Cross</span><span class="chip">Supertrend Cross</span><span class="chip">Supertrend entry</span><span class="chip">Gap scalp</span><span class="chip">Opening Range Breakout</span><span class="chip">VWAP Cross</span><span class="chip">RSI Reversal</span><span class="chip">MACD Cross</span><span class="chip">Donchian Breakout</span><span class="chip">Bollinger Reversion</span><span class="chip">EMA + Supertrend</span><span class="chip">Previous-day levels</span><span class="chip">Expiry-day momentum</span><span class="chip">Straddle / Strangle sell (backtest)</span>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">One licence covers one Upstox Client ID for the period you choose. Renew any time with a new key.</p>
+    <div class="plans" id="plans"></div>
+    <p class="fine" id="priceNote" style="margin-top:16px"></p>
+    <div class="note" style="margin-top:14px"><b>A licence is for the software only.</b> It does not include trading tips, advice or any promise of profit. Trading options involves a high risk of loss.</div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>How to buy</h2>
+    <p class="sub">Your licence key is made for your Upstox Client ID, so I need it before I can issue the key. It takes about two minutes.</p>
+    <div class="order">
+      <div>
+        <ol class="steps" style="margin-bottom:22px">
+          <li><h3>Find your Upstox Client ID</h3><p>Open the Upstox app, go to your profile, and copy the Client ID (letters and digits, for example <code>AB1234</code>). In Vyuha it also appears on the Account page after you log in.</p></li>
+          <li><h3>Place your order</h3><p>Fill in the form and press <b>Send order on WhatsApp</b> (or by email). The message is filled in for you.</p></li>
+          <li><h3>Pay</h3><p id="payHow">I reply with the amount and payment details.</p></li>
+          <li><h3>Get your key</h3><p>The key arrives on WhatsApp or email <span class="kd"></span>. It is tied to your Client ID, and its days start counting on the day I issue it.</p></li>
+          <li><h3>Activate</h3><p>Paste the key on Vyuha's Licence page. It is checked on your PC without internet. Steps are in the <a href="#setup">setup guide</a>.</p></li>
+        </ol>
+      </div>
+      <form class="card" id="orderForm" novalidate aria-labelledby="ofh">
+        <h3 id="ofh">Your order</h3>
+        <label for="plan">Plan</label>
+        <select id="plan" name="plan"></select>
+        <label for="cid">Upstox Client ID</label>
+        <input id="cid" name="cid" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. AB1234" maxlength="12" required>
+        <p class="hint">The key will only work for this account. Please check it twice.</p>
+        <p class="err" id="e-cid" role="alert"></p>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <p class="err" id="e-name" role="alert"></p>
+        <label for="phone">WhatsApp number</label>
+        <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 …" required>
+        <p class="err" id="e-phone" role="alert"></p>
+        <label for="mail">Email (to receive the key and receipt)</label>
+        <input id="mail" name="mail" type="email" autocomplete="email" required>
+        <p class="err" id="e-mail" role="alert"></p>
+        <label class="check" for="agree" style="font-weight:400"><input type="checkbox" id="agree" required><span>I have read the <a href="#legal">terms, refund policy and risk notice</a>. I understand Vyuha is software only and not investment advice.</span></label>
+        <p class="err" id="e-agree" role="alert"></p>
+        <div class="sum" aria-live="polite" style="margin-top:12px">
+          <div class="row"><span>Plan</span><b id="s-plan"></b></div>
+          <div class="row"><span>Valid for</span><b id="s-days"></b></div>
+          <div class="row total"><span>Amount</span><b id="s-amt"></b></div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" id="go-wa">Send order on WhatsApp</button>
+          <button class="btn line" type="button" id="go-mail">Send by email</button>
+        </div>
+        <div id="after" class="note" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">The download is free to get, but the software stays locked until you activate a licence key for your Upstox Client ID.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Vyuha for Windows <span class="fine" id="ver"></span></h3>
+        <p style="margin-bottom:14px">One zip file. Unzip it to <code>D:\Vyuha</code> (or any folder you like) and follow the setup guide below.</p>
+        <a class="btn" id="dl" href="#">Download Vyuha.zip</a>
+        <p class="fine" id="dlnote" style="margin-top:12px"></p>
+      </div>
+      <div class="card">
+        <h3>What you need</h3>
+        <table class="req">
+          <tr><td>Computer</td><td>Windows 10 or 11 PC that stays on during market hours</td></tr>
+          <tr><td>Python</td><td>Python 3.11 or newer (free, from python.org)</td></tr>
+          <tr><td>Broker</td><td>An Upstox account with an API app (free to create)</td></tr>
+          <tr><td>Internet</td><td>Needed for market data and orders. The licence check itself works offline</td></tr>
+          <tr><td>Live orders</td><td>A static IP registered with Upstox (paper mode and backtests do not need it)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2>Install and set up</h2>
+    <p class="sub">About 15 minutes the first time. Do the steps in order.</p>
+    <ol class="steps">
+      <li>
+        <h3>Create your Upstox API app</h3>
+        <p>Sign in to Upstox and open the developer page: <a href="https://account.upstox.com/developer/apps" target="_blank" rel="noopener">account.upstox.com/developer/apps</a>. Create a new app and set its <b>Redirect URL</b> to exactly:</p>
+        <div class="codebox" data-copy>http://127.0.0.1:5000/callback</div>
+        <p>Keep the page open: you will need the app's <b>API key</b> and <b>API secret</b> in step 6.</p>
+      </li>
+      <li>
+        <h3>Install Python</h3>
+        <p>Download Python 3.11 or newer from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a>. In the installer, tick <b>Add python.exe to PATH</b> before pressing Install.</p>
+      </li>
+      <li>
+        <h3>Unzip Vyuha</h3>
+        <p>Unzip <code>Vyuha.zip</code> so that the folder is <code>D:\Vyuha</code> and the file <code>run.bat</code> sits directly inside it. Avoid folders that need administrator rights, such as <code>C:\Program Files</code>.</p>
+      </li>
+      <li>
+        <h3>Run setup.bat once</h3>
+        <p>Double-click <code>setup.bat</code>. It creates a private Python environment and installs what Vyuha needs. Wait for "Setup complete".</p>
+      </li>
+      <li>
+        <h3>Optional: PostgreSQL for larger data</h3>
+        <p>Double-click <code>setup_postgres.bat</code> to install PostgreSQL and create the database. You can skip this to begin with: Vyuha then uses a local file database, which is fine for trying it out. The page header shows which database is in use.</p>
+      </li>
+      <li>
+        <h3>Start Vyuha and activate your licence</h3>
+        <p>Double-click <code>run.bat</code>. Your browser opens Vyuha. The first time, it shows the <b>Licence</b> page: paste your key (it starts with <code>VYUHA-</code>) and press Activate. The top bar then shows your Client ID, expiry date and days left.</p>
+        <p>Keep the black <code>run.bat</code> window open while you use Vyuha. Closing it stops the app.</p>
+      </li>
+      <li>
+        <h3>Enter your API key and secret</h3>
+        <p>Open the <b>Account</b> page. In <i>Upstox API credentials</i>, paste the API key and API secret from step 1 and press <b>Save</b>. Nothing needs editing in any file. They are stored on your PC only.</p>
+      </li>
+      <li>
+        <h3>Log in to Upstox</h3>
+        <p>Press <b>Log in to Upstox</b>, sign in on the Upstox page, and approve. You return to Vyuha with your profile and funds shown. Upstox access tokens expire at about 3:30 AM IST, so repeat this login once every morning.</p>
+        <p>If the Account page says the Client ID does not match your licence, the key was made for a different account: message me with the correct Client ID.</p>
+      </li>
+      <li>
+        <h3>Download market data and backtest</h3>
+        <p>Open <b>Backtest</b>, use <b>Data</b> to download index history, then pick an instrument, strategy and timeframe and press Run. Click any trade to see its chart. The built-in <b>Help</b> page explains every strategy and setting.</p>
+      </li>
+      <li>
+        <h3>Optional: Telegram alerts</h3>
+        <p>Create a bot with <b>@BotFather</b> in Telegram, then on Vyuha's <b>Live</b> page open Notifications and enter the bot token and your chat ID. Send a test message to check it.</p>
+      </li>
+      <li>
+        <h3>Paper trade first, then decide on live</h3>
+        <p>On the <b>Live</b> page, run a paper session for several days. To trade live you must register your static IP with Upstox, pass the Check connection, tick the confirmation box and type <code>TRADE LIVE</code>. The mode returns to Paper every time you start the app.</p>
+      </li>
+      <li>
+        <h3>Renew before expiry</h3>
+        <p>In the last 7 days the top bar turns amber. Message me for a renewal, then paste the new key on the Licence page (use the <b>Licence details</b> link in the top bar). Your settings and data are kept.</p>
+      </li>
+    </ol>
+
+    <h3 style="margin:34px 0 12px">If something goes wrong</h3>
+    <details><summary>Upstox shows a redirect or "invalid" error when I log in</summary><div class="body"><p>The Redirect URL in your Upstox app must be exactly <code>http://127.0.0.1:5000/callback</code>, the same as the one on Vyuha's Account page. Check there is no extra space or trailing slash, then try again.</p></div></details>
+    <details><summary>"Licence is for a different Client ID"</summary><div class="body"><p>You are logged in to an Upstox account other than the one on the key. Log in with the right account, or send me the correct Client ID and I will issue a new key.</p></div></details>
+    <details><summary>The app says my licence has expired, or the computer date looks wrong</summary><div class="body"><p>Check the date and time on your PC. Vyuha locks if the clock is set back by more than a day. Fix the clock, or activate a renewed key on the Licence page.</p></div></details>
+    <details><summary>It asks me to log in again every day</summary><div class="body"><p>That is how Upstox works: the access token expires at about 3:30 AM IST. Log in once each morning from the Account page.</p></div></details>
+    <details><summary>setup.bat says Python was not found</summary><div class="body"><p>Install Python again and tick <b>Add python.exe to PATH</b>. Then close the window and run <code>setup.bat</code> again.</p></div></details>
+    <details><summary>Something else</summary><div class="body"><p>Message me on <a class="wa-link" href="#">WhatsApp</a> or by <a class="mail-link" href="#">email</a>, with a screenshot of the page or the black window.</p></div></details>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>Does Vyuha give trading tips or advice?</summary><div class="body"><p>No. It is a tool that tests and runs rules you choose. Nothing in it is a recommendation to buy or sell, and results from backtests, especially with modelled option prices, are estimates and not a promise of future results.</p></div></details>
+    <details><summary>Where are my Upstox keys and data kept?</summary><div class="body"><p>On your own PC. Vyuha talks to Upstox directly from your computer. The app opens only on your own machine (127.0.0.1), and your API secret is not sent to me.</p></div></details>
+    <details><summary>Can I use one licence for two Upstox accounts?</summary><div class="body"><p>No. A licence key is tied to one Upstox Client ID. For a second account, buy a second licence.</p></div></details>
+    <details><summary>What happens when my licence expires?</summary><div class="body"><p>The pages lock until you activate a renewed key. A session that is already running is not stopped in the middle of the day.</p></div></details>
+    <details><summary>Do I need the Upstox Plus plan?</summary><div class="body"><p>No. Vyuha uses the free API data. Real option-candle history starts small and grows as you download each day; a modelled-price source is included for longer tests.</p></div></details>
+    <details><summary>Does it work on Mac or Linux?</summary><div class="body"><p>The setup files are for Windows. Other systems are not supported at the moment.</p></div></details>
+    <details><summary>How do updates work?</summary><div class="body"><p>When there is a new version I will share a new download link. Your licence key keeps working across versions until its expiry date.</p></div></details>
+    <details><summary>How do I pay?</summary><div class="body"><p id="payFaq">After you place the order I send the amount and payment details on WhatsApp.</p></div></details>
+  </div>
+</section>
+
+<section id="legal">
+  <div class="wrap">
+    <h2>Terms, refunds and risk</h2>
+    <p class="sub">Plain-language summary. Please read it before you buy.</p>
+    <details open><summary>Risk notice</summary><div class="body">
+      <p>Trading in index options is risky and you can lose more than you expect. Vyuha is a software tool. It is not investment advice, a research report, a signal service or a portfolio management service, and the seller is not acting as your adviser. You alone decide the strategies, settings and trades, and you alone are responsible for the orders placed in your account. Past or simulated results do not guarantee future results. Automated systems can fail through software faults, internet or power loss, broker or exchange outages, and incorrect settings: do not trade money you cannot afford to lose, and watch a running session.</p></div></details>
+    <details><summary>Licence terms</summary><div class="body">
+      <p>You receive a personal, non-transferable licence to use Vyuha for the period you paid for, on the Upstox account whose Client ID is on your key. You may not share, resell, copy or publish the software or your key, or try to remove or bypass the licence check. The software is provided as it is, without warranty of any kind, to the extent the law allows. Your use must follow the rules of Upstox and the exchanges, including any rules that apply to API and algorithmic trading, and you are responsible for checking them.</p></div></details>
+    <details><summary>Refund policy</summary><div class="body">
+      <p>A licence key is a digital product that cannot be returned once issued. If your key does not activate and I cannot fix it, or I made an error in your Client ID, I will issue a corrected key or refund the plan fee. Losses from trading, changes of mind and Upstox or exchange outages are not grounds for a refund. Please start with the 1-week plan if you want to see whether Vyuha suits you.</p></div></details>
+    <details><summary>Privacy</summary><div class="body">
+      <p>Vyuha runs on your computer and does not send your API secret, access token or trades to me. For an order I receive the details you type in the form (name, number, email, Client ID) through WhatsApp or email, and I use them only to issue your key, support you and keep a record of the sale. I do not sell or share them. This website does not use cookies or trackers.</p></div></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Vyuha · Algo trading for index options</h4><p>Conceived and developed by <span class="seller"></span>.</p></div>
+      <div><h4>Contact</h4><p><a class="wa-link" href="#">WhatsApp <span class="wa-show"></span></a><br><a class="mail-link" href="#"><span class="mail-show"></span></a></p></div>
+      <div><h4>On this page</h4><p><a href="#pricing">Pricing</a><br><a href="#download">Download</a><br><a href="#setup">Setup guide</a><br><a href="#legal">Terms and risk</a></p></div>
+    </div>
+    <p class="risk">Risk warning: trading in options carries a high risk of loss. Vyuha is a software tool, not investment advice. Backtested or simulated results are no guarantee of future performance. Upstox is a trademark of its owner and is named here only to say which broker the software connects to; this product is independent and is not made or endorsed by Upstox. © <span class="yr"></span> <span class="seller"></span>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<noscript><div class="note">This page needs JavaScript to show prices and build your order message. You can still message the seller on WhatsApp or email.</div></noscript>
+
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const inr = n => "\u20B9" + Number(n).toLocaleString("en-IN");
+  const C = CONFIG;
+  const wa = txt => "https://wa.me/" + C.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200); };
+
+  // static text
+  $$(".seller").forEach(e => e.textContent = C.seller);
+  $$(".yr").forEach(e => e.textContent = C.year);
+  $$(".wa-show").forEach(e => e.textContent = C.whatsappShown);
+  $$(".mail-show").forEach(e => e.textContent = C.email);
+  $$(".wa-link").forEach(a => { a.href = wa("Hello, I have a question about Vyuha."); a.target = "_blank"; a.rel = "noopener"; });
+  $$(".mail-link").forEach(a => a.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Vyuha question"));
+  $$(".kd").forEach(e => e.textContent = C.keyDelivery);
+  $("#priceNote").textContent = C.priceNote;
+  $("#ver").textContent = C.version ? "· version " + C.version : "";
+
+  // payment wording
+  const payText = C.upiId || Object.values(C.payLinks || {}).some(Boolean)
+    ? "Pay online with the link or UPI details shown after you place the order, then send me the payment screenshot or reference."
+    : "I reply with the amount and payment details (UPI or bank transfer). Pay, then send me the screenshot or reference.";
+  $("#payHow").textContent = payText; $("#payFaq").textContent = payText;
+
+  // download
+  const dl = $("#dl"), dn = $("#dlnote");
+  if (C.downloadUrl) { dl.href = C.downloadUrl; dn.textContent = "Windows may ask you to confirm the download. Unzip it before running anything."; }
+  else { dl.textContent = "Ask for the download link"; dl.href = wa("Hello, please send me the Vyuha download link."); dl.target = "_blank"; dl.rel = "noopener"; dn.textContent = "The link is sent to you on WhatsApp or email."; }
+
+  // plans
+  const box = $("#plans"), sel = $("#plan");
+  C.plans.forEach(p => {
+    const el = document.createElement("div"); el.className = "plan" + (p.popular ? " pop" : "");
+    el.innerHTML = (p.popular ? '<span class="badge">Most chosen</span>' : "") +
+      '<div class="dur">' + p.name + '</div><div class="price">' + inr(p.price) + '</div><div class="per">' + (p.note || "&nbsp;") + '</div>' +
+      '<button class="btn ' + (p.popular ? "" : "line") + ' sm" type="button" data-plan="' + p.id + '">Choose</button>';
+    box.appendChild(el);
+    const o = document.createElement("option"); o.value = p.id; o.textContent = p.name + " \u00B7 " + inr(p.price); sel.appendChild(o);
+  });
+  const def = C.plans.find(p => p.popular) || C.plans[0]; sel.value = def.id;
+  const plan = () => C.plans.find(p => p.id === sel.value);
+  function summary(){ const p = plan(); $("#s-plan").textContent = p.name; $("#s-days").textContent = p.days + " days from the day your key is issued"; $("#s-amt").textContent = inr(p.price); }
+  sel.addEventListener("change", summary); summary();
+  box.addEventListener("click", e => { const b = e.target.closest("[data-plan]"); if (!b) return; sel.value = b.dataset.plan; summary(); location.hash = "#buy"; setTimeout(() => $("#cid").focus(), 400); });
+
+  // copy buttons on code boxes
+  $$("[data-copy]").forEach(b => {
+    const t = b.textContent.trim(); b.textContent = t;
+    const c = document.createElement("button"); c.type = "button"; c.className = "copy"; c.textContent = "Copy";
+    c.addEventListener("click", async () => { try { await navigator.clipboard.writeText(t); toast("Copied"); } catch(e){ toast("Press Ctrl+C to copy"); } });
+    b.appendChild(c);
+  });
+
+  // order
+  const fields = { cid: v => /^[A-Za-z0-9]{4,12}$/.test(v) ? "" : "Enter your Upstox Client ID: 4 to 12 letters and digits, no spaces.",
+                   name: v => v.trim().length >= 2 ? "" : "Enter your name.",
+                   phone: v => v.replace(/\D/g, "").length >= 10 ? "" : "Enter a WhatsApp number with at least 10 digits.",
+                   mail: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Enter a valid email address." };
+  function validate(){
+    let ok = true, first = null;
+    for (const [k, fn] of Object.entries(fields)) { const el = $("#" + k), m = fn(el.value.trim()); $("#e-" + k).textContent = m; el.setAttribute("aria-invalid", m ? "true" : "false"); if (m) { ok = false; first = first || el; } }
+    const ag = $("#agree").checked; $("#e-agree").textContent = ag ? "" : "Please tick the box to continue."; if (!ag) { ok = false; first = first || $("#agree"); }
+    if (first) first.focus();
+    return ok;
+  }
+  const data = () => ({ plan: plan(), cid: $("#cid").value.trim().toUpperCase(), name: $("#name").value.trim(), phone: $("#phone").value.trim(), mail: $("#mail").value.trim() });
+  const message = d => ["New Vyuha licence order", "", "Plan: " + d.plan.name + " (" + d.plan.days + " days)", "Amount: " + inr(d.plan.price),
+    "Upstox Client ID: " + d.cid, "Name: " + d.name, "WhatsApp: " + d.phone, "Email: " + d.mail, "", "I have read the terms and risk notice."].join("\n");
+
+  function afterOrder(d, via){
+    const a = $("#after"); a.classList.add("show");
+    let h = "<b>Almost done.</b> " + (via === "wa" ? "WhatsApp opened with your order. Press Send there." : "Your email app opened with your order. Press Send there.") + " If nothing opened, message " + C.whatsappShown + ".";
+    const link = (C.payLinks || {})[d.plan.id];
+    if (link) h += '<br><br><a class="btn sm" href="' + link + '" target="_blank" rel="noopener">Pay ' + inr(d.plan.price) + ' online</a>';
+    if (C.upiId) {
+      const upi = "upi://pay?pa=" + encodeURIComponent(C.upiId) + "&pn=" + encodeURIComponent(C.seller) + "&am=" + d.plan.price + "&cu=INR&tn=" + encodeURIComponent("Vyuha " + d.plan.name + " " + d.cid);
+      h += '<br><br>Pay by UPI to <b class="mono">' + C.upiId + '</b> (amount ' + inr(d.plan.price) + ', note "Vyuha ' + d.cid + '"). On a phone: <a href="' + upi + '">open your UPI app</a>.';
+    }
+    a.innerHTML = h; a.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  async function record(d){
+    if (!C.orderEndpoint) return;
+    try { await fetch(C.orderEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ plan: d.plan.name, days: d.plan.days, amount: d.plan.price, client_id: d.cid, name: d.name, phone: d.phone, email: d.mail }) }); } catch(e){}
+  }
+  $("#orderForm").addEventListener("submit", e => { e.preventDefault(); if (!validate()) return; const d = data(); record(d); window.open(wa(message(d)), "_blank", "noopener"); afterOrder(d, "wa"); });
+  $("#go-mail").addEventListener("click", () => { if (!validate()) return; const d = data(); record(d);
+    location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Vyuha licence order: " + d.plan.name + " " + d.cid) + "&body=" + encodeURIComponent(message(d)); afterOrder(d, "mail"); });
+  $("#cid").addEventListener("input", e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v !== e.target.value) e.target.value = v; });
+
+  // hero motif: dots flying in a V formation, leader at the apex (same shape as the logo)
+  const svg = $("#formation"); let m = "";
+  for (let i = 1; i <= 6; i++) { const t = i / 6, x = 150 * t, y = 250 - 210 * t, o = (0.95 - t * 0.6).toFixed(2), r = (9 - t * 2).toFixed(1);
+    m += '<circle cx="' + (165 - x) + '" cy="' + y + '" r="' + r + '" fill="#2fc4b2" opacity="' + o + '"/><circle cx="' + (165 + x) + '" cy="' + y + '" r="' + r + '" fill="#2fc4b2" opacity="' + o + '"/>'; }
+  m += '<circle cx="165" cy="250" r="15" fill="none" stroke="#2fc4b2" stroke-width="3"/><circle cx="165" cy="250" r="6" fill="#2fc4b2"/>';
+  svg.innerHTML = '<path d="M15 40 L165 250 L315 40" fill="none" stroke="#2fc4b2" stroke-opacity=".25" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>' + m;
+})();
+</script>
+</body>
+</html>
