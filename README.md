@@ -1,2 +1,2 @@
-# Vyuham
+# Vyuha
 Algo trading software
