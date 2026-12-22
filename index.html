@@ -223,7 +223,7 @@ const CONFIG = {
       <ul class="trust">
         <li>Runs on your PC. Opens only at 127.0.0.1</li>
         <li>Paper mode first. Live needs you to type TRADE LIVE</li>
-        <li>Telegram can report status but cannot place or stop trades</li>
+        <li>Telegram alerts and status. Remote control is optional and off until you switch it on</li>
         <li>Same engine for backtest, paper and live</li>
       </ul>
     </div>
@@ -239,9 +239,9 @@ const CONFIG = {
       <div class="card"><h3>14 strategies</h3><p>Trend, breakout, reversal and option-selling: set the parameters, reset to defaults any time. Full rules are in the built-in Help page.</p></div>
       <div class="card"><h3>Backtester and trade viewer</h3><p>Every trade listed with a chart, entry and exit markers, and the signals the engine skipped, so you can see why a trade did or did not happen.</p></div>
       <div class="card"><h3>Paper and live engine</h3><p>Real market data with simulated fills, or real orders. A connection check covers keys, login, data, exchange status, static IP, funds and contracts.</p></div>
-      <div class="card"><h3>Risk controls</h3><p>Target, stop-loss and trailing stop-loss in points or percent, a daily loss limit, a square-off time, and an option to carry as NRML.</p></div>
+      <div class="card"><h3>Risk controls</h3><p>Target, stop-loss and trailing stop-loss in points or percent, a daily loss limit, a square-off time, and a choice of intraday or NRML orders, with an option to carry overnight.</p></div>
       <div class="card"><h3>Four indices</h3><p>NIFTY, BANK NIFTY, FIN NIFTY and SENSEX, with their lot sizes, expiries and costs handled for each.</p></div>
-      <div class="card"><h3>Telegram alerts</h3><p>Trade alerts and an on-demand status report while you are away. It is one-way: nothing you send can place or stop a trade.</p></div>
+      <div class="card"><h3>Telegram alerts and control</h3><p>Trade alerts and an on-demand status report while you are away. Optional remote control from your own private chat: exit or stop a trade, convert it to NRML, or start a session. It is off until you switch it on, and anything that opens or leaves a position needs a one-time code.</p></div>
     </div>
     <div class="chips" aria-label="Strategies included">
       <span class="chip">EMA Cross</span><span class="chip">Supertrend Cross</span><span class="chip">Supertrend entry</span><span class="chip">Gap scalp</span><span class="chip">Opening Range Breakout</span><span class="chip">VWAP Cross</span><span class="chip">RSI Reversal</span><span class="chip">MACD Cross</span><span class="chip">Donchian Breakout</span><span class="chip">Bollinger Reversion</span><span class="chip">EMA + Supertrend</span><span class="chip">Previous-day levels</span><span class="chip">Expiry-day momentum</span><span class="chip">Straddle / Strangle sell (backtest)</span>
@@ -378,8 +378,8 @@ const CONFIG = {
         <p>Open <b>Backtest</b>, use <b>Data</b> to download index history, then pick an instrument, strategy and timeframe and press Run. Click any trade to see its chart. The built-in <b>Help</b> page explains every strategy and setting.</p>
       </li>
       <li>
-        <h3>Optional: Telegram alerts</h3>
-        <p>Create a bot with <b>@BotFather</b> in Telegram, then on Vyuha's <b>Live</b> page open Notifications and enter the bot token and your chat ID. Send a test message to check it.</p>
+        <h3>Optional: Telegram alerts and remote control</h3>
+        <p>Create a bot with <b>@BotFather</b> in Telegram, then on Vyuha's <b>Account</b> page enter the bot token and your chat ID in the Telegram box. Send a test message to check it. To control Vyuha from your phone (<code>/exit</code>, <code>/stop</code>, <code>/nrml</code>, <code>/start paper</code>), tick <b>Allow control commands</b> there. It is off until you do.</p>
       </li>
       <li>
         <h3>Paper trade first, then decide on live</h3>
