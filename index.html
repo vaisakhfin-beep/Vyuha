@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vyuha · Algo trading for index options</title>
-<meta name="description" content="Vyuha runs on your own Windows PC and your own Upstox account: backtest, paper-trade and run 14 index-option strategies on NIFTY, BANK NIFTY, FIN NIFTY and SENSEX. Licences from 1 week.">
+<meta name="description" content="Vyuha runs on your own Windows PC and your own Upstox or Zerodha account: backtest, paper-trade and run 15 index-option strategies on NIFTY, BANK NIFTY, FIN NIFTY and SENSEX. Licences from 1 week.">
 <meta property="og:title" content="Vyuha · Algo trading for index options">
-<meta property="og:description" content="Backtest, paper-trade and run 14 index-option strategies on your own Upstox account. Runs on your PC. Licences from 1 week.">
+<meta property="og:description" content="Backtest, paper-trade and run 15 index-option strategies on your own Upstox or Zerodha account. Runs on your PC. Licences from 1 week.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b2f33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2f33'/%3E%3Cpath d='M14 18l18 30 18-30' fill='none' stroke='%232fc4b2' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -212,10 +212,10 @@ const CONFIG = {
 <div id="top" class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">Index options · Upstox</p>
+      <p class="kicker">Index options · Upstox · Zerodha</p>
       <h1>Vyuha</h1>
       <p class="tag">Algo trading for index options</p>
-      <p class="lead">Backtest, paper-trade and run 14 strategies on NIFTY, BANK NIFTY, FIN NIFTY and SENSEX options. It runs on your own Windows PC and trades through your own Upstox account, so your keys stay with you.</p>
+      <p class="lead">Backtest, paper-trade and run 15 strategies on NIFTY, BANK NIFTY, FIN NIFTY and SENSEX options. It runs on your own Windows PC and trades through your own Upstox or Zerodha account, so your keys stay with you.</p>
       <div class="cta">
         <a class="btn mint" href="#buy">Buy a licence</a>
         <a class="btn ghost" href="#setup">Read the setup guide</a>
@@ -236,11 +236,13 @@ const CONFIG = {
     <h2>Everything for one intraday options workflow</h2>
     <p class="sub">Design a strategy, test it on stored history, watch it in paper mode, then decide whether to go live. Each step uses the same rules.</p>
     <div class="grid g3">
-      <div class="card"><h3>14 strategies</h3><p>Trend, breakout, reversal and option-selling: set the parameters, reset to defaults any time. Full rules are in the built-in Help page.</p></div>
+      <div class="card"><h3>15 strategies</h3><p>Trend, breakout, reversal and option-selling: set the parameters, reset to defaults any time. Full rules are in the built-in Help page.</p></div>
       <div class="card"><h3>Backtester and trade viewer</h3><p>Every trade listed with a chart, entry and exit markers, and the signals the engine skipped, so you can see why a trade did or did not happen.</p></div>
       <div class="card"><h3>Paper and live engine</h3><p>Real market data with simulated fills, or real orders. A connection check covers keys, login, data, exchange status, static IP, funds and contracts.</p></div>
-      <div class="card"><h3>Risk controls</h3><p>Target, stop-loss and trailing stop-loss in points or percent, a daily loss limit, a square-off time, and a choice of intraday or NRML orders, with an option to carry overnight.</p></div>
+      <div class="card"><h3>Risk controls</h3><p>Target, stop-loss and trailing stop-loss in points or percent, a daily loss limit (drawn on the option chart), a choice to ignore, close, or close and reverse on an opposite signal, a square-off time, and a choice of intraday or NRML orders, with an option to carry overnight.</p></div>
+      <div class="card"><h3>Upstox or Zerodha</h3><p>Pick the broker you have on the Account page and Vyuha uses that broker's API for login, funds, prices, orders and positions. More brokers can be added later. Zerodha market data needs its paid Kite Connect plan.</p></div>
       <div class="card"><h3>Four indices</h3><p>NIFTY, BANK NIFTY, FIN NIFTY and SENSEX, with their lot sizes, expiries and costs handled for each.</p></div>
+      <div class="card"><h3>Trending stock scanner</h3><p>Ranks the Nifty 500 by gainers, losers, volume surge, breakouts and trend strength, and backtests the strategies on any stock with one click. Research only: stocks are not traded live.</p></div>
       <div class="card"><h3>Telegram alerts and control</h3><p>Trade alerts and an on-demand status report while you are away. Optional remote control from your own private chat: exit or stop a trade, convert it to NRML, or start a session. It is off until you switch it on, and anything that opens or leaves a position needs a one-time code.</p></div>
     </div>
     <div class="chips" aria-label="Strategies included">
@@ -252,7 +254,7 @@ const CONFIG = {
 <section id="pricing" class="alt">
   <div class="wrap">
     <h2>Pricing</h2>
-    <p class="sub">One licence covers one Upstox Client ID for the period you choose. Renew any time with a new key.</p>
+    <p class="sub">One licence covers one broker Client ID (Upstox or Zerodha) for the period you choose. Renew any time with a new key.</p>
     <div class="plans" id="plans"></div>
     <p class="fine" id="priceNote" style="margin-top:16px"></p>
     <div class="note" style="margin-top:14px"><b>A licence is for the software only.</b> It does not include trading tips, advice or any promise of profit. Trading options involves a high risk of loss.</div>
@@ -262,11 +264,11 @@ const CONFIG = {
 <section id="buy">
   <div class="wrap">
     <h2>How to buy</h2>
-    <p class="sub">Your licence key is made for your Upstox Client ID, so I need it before I can issue the key. It takes about two minutes.</p>
+    <p class="sub">Your licence key is made for your Upstox Client ID, so I need it before I can issue the key. It works with whichever broker you select. It takes about two minutes.</p>
     <div class="order">
       <div>
         <ol class="steps" style="margin-bottom:22px">
-          <li><h3>Find your Upstox Client ID</h3><p>Open the Upstox app, go to your profile, and copy the Client ID (letters and digits, for example <code>AB1234</code>). In Vyuha it also appears on the Account page after you log in.</p></li>
+          <li><h3>Find your Client ID</h3><p>Zerodha users: your Client ID is the user ID you log in to Kite with (for example <code>AB1234</code>). Upstox users: open the Upstox app, go to your profile, and copy the Client ID (letters and digits, for example <code>AB1234</code>). In Vyuha it also appears on the Account page after you log in.</p></li>
           <li><h3>Place your order</h3><p>Fill in the form and press <b>Send order on WhatsApp</b> (or by email). The message is filled in for you.</p></li>
           <li><h3>Pay</h3><p id="payHow">I reply with the amount and payment details.</p></li>
           <li><h3>Get your key</h3><p>The key arrives on WhatsApp or email <span class="kd"></span>. It is tied to your Client ID, and its days start counting on the day I issue it.</p></li>
@@ -277,7 +279,7 @@ const CONFIG = {
         <h3 id="ofh">Your order</h3>
         <label for="plan">Plan</label>
         <select id="plan" name="plan"></select>
-        <label for="cid">Upstox Client ID</label>
+        <label for="cid">Client ID (Upstox or Zerodha)</label>
         <input id="cid" name="cid" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. AB1234" maxlength="12" required>
         <p class="hint">The key will only work for this account. Please check it twice.</p>
         <p class="err" id="e-cid" role="alert"></p>
@@ -310,7 +312,7 @@ const CONFIG = {
 <section id="download" class="alt">
   <div class="wrap">
     <h2>Download</h2>
-    <p class="sub">The download is free to get, but the software stays locked until you activate a licence key for your Upstox Client ID.</p>
+    <p class="sub">The download is free to get, but the software stays locked until you activate a licence key for your broker Client ID.</p>
     <div class="grid g2">
       <div class="card">
         <h3>Vyuha for Windows <span class="fine" id="ver"></span></h3>
@@ -323,9 +325,9 @@ const CONFIG = {
         <table class="req">
           <tr><td>Computer</td><td>Windows 10 or 11 PC that stays on during market hours</td></tr>
           <tr><td>Python</td><td>Python 3.11 or newer (free, from python.org)</td></tr>
-          <tr><td>Broker</td><td>An Upstox account with an API app (free to create)</td></tr>
+          <tr><td>Broker</td><td>An Upstox account with an API app (free to create), or a Zerodha account with a Kite Connect app (market data needs Zerodha's paid Connect plan)</td></tr>
           <tr><td>Internet</td><td>Needed for market data and orders. The licence check itself works offline</td></tr>
-          <tr><td>Live orders</td><td>A static IP registered with Upstox (paper mode and backtests do not need it)</td></tr>
+          <tr><td>Live orders</td><td>A static IP registered with your broker: Upstox, or the IP Whitelist in the Zerodha developer console (paper mode and backtests do not need it)</td></tr>
         </table>
       </div>
     </div>
@@ -501,7 +503,7 @@ const CONFIG = {
   });
 
   // order
-  const fields = { cid: v => /^[A-Za-z0-9]{4,12}$/.test(v) ? "" : "Enter your Upstox Client ID: 4 to 12 letters and digits, no spaces.",
+  const fields = { cid: v => /^[A-Za-z0-9]{4,12}$/.test(v) ? "" : "Enter your Client ID: 4 to 12 letters and digits, no spaces.",
                    name: v => v.trim().length >= 2 ? "" : "Enter your name.",
                    phone: v => v.replace(/\D/g, "").length >= 10 ? "" : "Enter a WhatsApp number with at least 10 digits.",
                    mail: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Enter a valid email address." };
@@ -514,7 +516,7 @@ const CONFIG = {
   }
   const data = () => ({ plan: plan(), cid: $("#cid").value.trim().toUpperCase(), name: $("#name").value.trim(), phone: $("#phone").value.trim(), mail: $("#mail").value.trim() });
   const message = d => ["New Vyuha licence order", "", "Plan: " + d.plan.name + " (" + d.plan.days + " days)", "Amount: " + inr(d.plan.price),
-    "Upstox Client ID: " + d.cid, "Name: " + d.name, "WhatsApp: " + d.phone, "Email: " + d.mail, "", "I have read the terms and risk notice."].join("\n");
+    "Client ID: " + d.cid, "Name: " + d.name, "WhatsApp: " + d.phone, "Email: " + d.mail, "", "I have read the terms and risk notice."].join("\n");
 
   function afterOrder(d, via){
     const a = $("#after"); a.classList.add("show");
